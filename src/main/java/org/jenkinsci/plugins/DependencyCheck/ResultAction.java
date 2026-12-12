@@ -27,6 +27,8 @@ import org.jenkinsci.plugins.DependencyCheck.charts.DependencyCheckBuildResultXm
 import org.jenkinsci.plugins.DependencyCheck.model.Finding;
 import org.jenkinsci.plugins.DependencyCheck.model.SeverityDistribution;
 import org.jenkinsci.plugins.DependencyCheck.transformer.FindingsTransformer;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.DoNotUse;
 import org.kohsuke.stapler.bind.JavaScriptMethod;
 
 import hudson.model.Action;
@@ -34,6 +36,7 @@ import hudson.model.Run;
 import io.jenkins.plugins.util.AbstractXmlStream;
 import io.jenkins.plugins.util.BuildAction;
 import io.jenkins.plugins.util.JobAction;
+import jenkins.management.Badge;
 import net.sf.json.JSONObject;
 import net.sf.json.JsonConfig;
 
@@ -88,6 +91,34 @@ public class ResultAction extends BuildAction<DependencyCheckBuildResult> {
     @Override
     protected String getBuildResultBaseName() {
         return "vulnerabilityReport.xml";
+    }
+
+    /**
+     * Displays a badge with the number of findings in the side panel.
+     *
+     * <p>
+     * Only for use in Jelly.
+     *
+     * @return the badge or {@code null} if there are no findings
+     */
+    @Restricted(DoNotUse.class)
+    public Badge getBadge() {
+        int count = getFindings().size();
+        if (count == 0) {
+            return null;
+        }
+        SeverityDistribution distribution = getSeverityDistribution();
+        Badge.Severity severity = distribution.getCritical() > 0
+                ? Badge.Severity.DANGER
+                : distribution.getHigh() > 0
+                ? Badge.Severity.WARNING
+                : distribution.getMedium() > 0
+                ? Badge.Severity.INFO
+                : null;
+        if (severity == null) {
+            return null;
+        }
+        return new Badge(String.valueOf(count), Messages.ResultAction_Badge(count), severity);
     }
 
     public SeverityDistribution getSeverityDistribution() {
