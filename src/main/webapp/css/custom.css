@@ -82,6 +82,8 @@
     font-size: 75%;
     font-weight: 400;
     color: #222222;
+    background-color: #DDDDDD;
+    border: 1px solid #AAAAAA;
     line-height: 1;
     text-align: center;
     white-space: nowrap;
@@ -103,17 +105,12 @@
     border: 1px solid #73D08F;
 }
 
-.vuln-source-vulndb {
-    background-color: #FFC78B;
-    border: 1px solid #FE9536;
-}
-
-.vuln-source-victims {
+.vuln-source-retirejs {
     background-color: #E4AFAF;
     border: 1px solid #CC6666;
 }
 
-.vuln-source-internal {
+.vuln-source-bundleaudit {
     background-color: #EBE5A8;
     border: 1px solid #DCD167;
 }
