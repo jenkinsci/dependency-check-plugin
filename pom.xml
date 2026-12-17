@@ -83,9 +83,9 @@
         <hpi.bundledArtifacts>asm,cglib,commons-digester3</hpi.bundledArtifacts>
         <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
         <!-- https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/ -->
-        <jenkins.baseline>2.479</jenkins.baseline>
+        <jenkins.baseline>2.541</jenkins.baseline>
         <jenkins.version>${jenkins.baseline}.3</jenkins.version>
-        <jenkins-plugins-bom.version>5054.v620b_5d2b_d5e6</jenkins-plugins-bom.version>
+        <jenkins-plugins-bom.version>7002.v028a_3607ddc8</jenkins-plugins-bom.version>
 
         <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
         <surefire.forkNumber>1</surefire.forkNumber>
