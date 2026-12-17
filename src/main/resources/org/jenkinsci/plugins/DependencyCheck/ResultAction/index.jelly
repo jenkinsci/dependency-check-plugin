@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout" xmlns:st="jelly:stapler" xmlns:fa="/font-awesome">
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout" xmlns:st="jelly:stapler" xmlns:fa="/font-awesome" xmlns:c="/charts">
 
     <st:header name="Expires" value="0" />
     <st:header name="Cache-Control" value="no-cache,no-store,must-revalidate" />
@@ -33,6 +33,9 @@ limitations under the License.
             <script type="text/javascript" src="${resURL}/plugin/dependency-check-jenkins-plugin/js/charts.js"/>
 
             <h1>${it.displayName} Results</h1>
+
+            <!-- the links of the chart are relative to the job page -->
+            <c:trend-chart it="${it.trend}" title="${%Dependency-Check Trend}" enableLinks="false"/>
 
             <div id="severity-distribution" />
             <table id="findings-table" class="jenkins-table table" data-paging="true" data-filtering="true"
