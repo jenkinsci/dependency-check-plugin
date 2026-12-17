@@ -22,6 +22,7 @@ import hudson.model.Run;
 import hudson.model.User;
 import java.util.Map;
 import jenkins.model.experimentalflags.UserExperimentalFlagsProperty;
+import org.htmlunit.html.HtmlPage;
 import org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition;
 import org.jenkinsci.plugins.workflow.job.WorkflowJob;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +31,8 @@ import org.jvnet.hudson.test.JenkinsRule;
 import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 
 /*
- * The Dependency-Check page of a build shows the trend of the job, with the classic pages and with the new pages.
+ * The Dependency-Check page of a build shows the trend of the job, with the classic pages and with the new pages. With
+ * the new build page, the page is a tab of the build: it has the bar of the build instead of the side panel.
  */
 @WithJenkins
 class ResultPageTrendTest {
@@ -74,9 +76,42 @@ class ResultPageTrendTest {
         assertThat(resultPage("alice", job.getLastBuild())).doesNotContain(TREND).doesNotContain("echarts-trend");
     }
 
+    @Test
+    void resultPageIsTabOfBuildWithNewBuildPage() throws Exception {
+        j.buildAndAssertSuccess(job);
+        HtmlPage page = resultHtmlPage("alice", job.getLastBuild());
+        assertThat(page.querySelectorAll(".app-build-bar")).isNotEmpty();
+        assertThat(page.querySelectorAll("#side-panel")).isEmpty();
+        assertThat(page.querySelectorAll(".dependency-check-trend")).isNotEmpty();
+        assertThat(page.querySelectorAll("#findings-table")).isNotEmpty();
+    }
+
+    @Test
+    void resultPageOfOnlyResultHasNoTrendCard() throws Exception {
+        HtmlPage page = resultHtmlPage("alice", job.getLastBuild());
+        assertThat(page.querySelectorAll(".app-build-bar")).isNotEmpty();
+        assertThat(page.querySelectorAll(".dependency-check-trend")).isEmpty();
+        assertThat(page.querySelectorAll(".jenkins-card")).isEmpty();
+        assertThat(page.querySelectorAll("#findings-table")).isNotEmpty();
+    }
+
+    @Test
+    void resultPageHasSidePanelWithClassicPages() throws Exception {
+        j.buildAndAssertSuccess(job);
+        HtmlPage page = resultHtmlPage("classic", job.getLastBuild());
+        assertThat(page.querySelectorAll("#side-panel")).isNotEmpty();
+        assertThat(page.querySelectorAll(".app-build-bar")).isEmpty();
+        assertThat(page.querySelectorAll(".dependency-check-trend")).isNotEmpty();
+        assertThat(page.querySelectorAll("#findings-table")).isNotEmpty();
+    }
+
     private String resultPage(String user, Run<?, ?> build) throws Exception {
+        return resultHtmlPage(user, build).asXml();
+    }
+
+    private HtmlPage resultHtmlPage(String user, Run<?, ?> build) throws Exception {
         try (JenkinsRule.WebClient wc = j.createWebClient().withJavaScriptEnabled(false).login(user)) {
-            return wc.getPage(build, "dependency-check-findings/").asXml();
+            return wc.getPage(build, "dependency-check-findings/");
         }
     }
 }

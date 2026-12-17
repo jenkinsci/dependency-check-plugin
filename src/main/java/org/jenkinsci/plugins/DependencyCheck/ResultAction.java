@@ -29,6 +29,7 @@ import org.jenkinsci.plugins.DependencyCheck.model.SeverityDistribution;
 import org.jenkinsci.plugins.DependencyCheck.transformer.FindingsTransformer;
 import org.kohsuke.accmod.Restricted;
 import org.kohsuke.accmod.restrictions.DoNotUse;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.bind.JavaScriptMethod;
 
 import hudson.model.Action;
@@ -119,6 +120,20 @@ public class ResultAction extends BuildAction<DependencyCheckBuildResult> {
             return null;
         }
         return new Badge(String.valueOf(count), Messages.ResultAction_Badge(count), severity);
+    }
+
+    /**
+     * Returns the build of this result, for the tabs and the side panel of the build that {@code l:run-subpage}
+     * renders around the page of this result.
+     *
+     * <p>
+     * Only for use in Jelly.
+     *
+     * @return the build
+     */
+    @Restricted(NoExternalUse.class)
+    public Run<?, ?> getObject() {
+        return getOwner();
     }
 
     /**
