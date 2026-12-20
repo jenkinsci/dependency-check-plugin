@@ -14,6 +14,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:c="/charts">
-    <c:trend-chart it="${from}" title="${%Dependency-Check Trend}" enableLinks="true"/>
+<j:jelly xmlns:j="jelly:core" xmlns:c="/charts" xmlns:l="/lib/layout">
+    <!-- the new job page has no trend if the new build page is on -->
+    <l:userExperimentalFlag var="newJobPage" flagClassName="jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag" />
+    <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
+    <j:if test="${!(newJobPage and newBuildPage)}">
+        <c:trend-chart it="${from}" title="${%Dependency-Check Trend}" enableLinks="true"/>
+    </j:if>
 </j:jelly>
