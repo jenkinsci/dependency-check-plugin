@@ -20,8 +20,8 @@ import java.util.Optional;
 
 import org.jenkinsci.plugins.DependencyCheck.Messages;
 import org.jenkinsci.plugins.DependencyCheck.ResultAction;
-import org.jenkinsci.plugins.variant.OptionalExtension;
 
+import hudson.Extension;
 import hudson.model.Run;
 import io.jenkins.plugins.echarts.GenericBuildActionIterator.BuildActionIterable;
 import io.jenkins.plugins.metrics.model.TileSize;
@@ -34,7 +34,7 @@ import io.jenkins.plugins.metrics.model.TrendChartProvider;
  *
  * @author Tim Jacomb
  */
-@OptionalExtension(requirePlugins = "metrics-aggregation", ordinal = -40)
+@Extension(ordinal = -40)
 public class DependencyCheckTrendChartProvider extends TrendChartProvider {
 
     static final String ID = "dependency-check";

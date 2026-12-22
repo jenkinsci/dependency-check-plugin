@@ -135,11 +135,6 @@
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>metrics-aggregation</artifactId>
             <version>2.267.v4349b_02e790c</version>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.jenkins-ci.plugins</groupId>
-            <artifactId>variant</artifactId>
         </dependency>
         <dependency>
             <groupId>commons-beanutils</groupId>
