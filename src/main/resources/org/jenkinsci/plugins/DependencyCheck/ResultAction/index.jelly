@@ -19,29 +19,24 @@ limitations under the License.
     <st:header name="Expires" value="0" />
     <st:header name="Cache-Control" value="no-cache,no-store,must-revalidate" />
 
-    <l:layout title="Dependency-Check Report" norefresh="true">
-        <l:side-panel>
-            <st:include it="${it.owner}" page="sidepanel.jelly"/>
-        </l:side-panel>
+    <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag"/>
 
-        <l:main-panel>
-            <link rel="stylesheet" type="text/css" href="${resURL}/plugin/dependency-check-jenkins-plugin/css/custom.css"/>
+    <l:run-subpage>
+        <link rel="stylesheet" type="text/css" href="${resURL}/plugin/dependency-check-jenkins-plugin/css/custom.css"/>
 
-            <st:adjunct includes="io.jenkins.plugins.jquery3"/>
-            <st:adjunct includes="io.jenkins.plugins.data-tables"/>
-            <st:adjunct includes="io.jenkins.plugins.data-tables-responsive"/>
-            <script type="text/javascript" src="${resURL}/plugin/dependency-check-jenkins-plugin/js/charts.js"/>
+        <st:adjunct includes="io.jenkins.plugins.jquery3"/>
+        <st:adjunct includes="io.jenkins.plugins.data-tables"/>
+        <st:adjunct includes="io.jenkins.plugins.data-tables-responsive"/>
+        <script type="text/javascript" src="${resURL}/plugin/dependency-check-jenkins-plugin/js/charts.js"/>
 
-            <h1>${it.displayName} Results</h1>
+        <l:app-bar title="${it.displayName}" headingLevel="${newBuildPage ? 'h2' : 'h1'}"/>
 
-            <div id="severity-distribution" />
-            <table id="findings-table" class="jenkins-table table" data-paging="true" data-filtering="true"
-                   data-sorting="true" data-editing="false" data-state="true">
-            </table>
+        <div id="severity-distribution" />
+        <table id="findings-table" class="jenkins-table table" data-paging="true" data-filtering="true"
+               data-sorting="true" data-editing="false" data-state="true">
+        </table>
 
-            <st:bind value="${it}" var="view"/>
-            <st:adjunct includes="org.jenkinsci.plugins.DependencyCheck.ResultAction.resource"/>
-
-        </l:main-panel>
-    </l:layout>
+        <st:bind value="${it}" var="view"/>
+        <st:adjunct includes="org.jenkinsci.plugins.DependencyCheck.ResultAction.resource"/>
+    </l:run-subpage>
 </j:jelly>
