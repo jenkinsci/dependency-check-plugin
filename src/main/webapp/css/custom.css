@@ -149,22 +149,3 @@
     height: 16px;
     margin-top: 4px;
 }
-
-/* the trend chart of the job fills the card of the trend on the page of a result */
-.dependency-check-trend {
-    margin-bottom: var(--section-padding, 1.625rem);
-}
-
-.dependency-check-trend .test-trend-caption {
-    display: none;
-}
-
-.dependency-check-trend .jenkins-card__content > div {
-    text-align: initial;
-}
-
-.dependency-check-trend .echarts-trend {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 250px !important;
-}

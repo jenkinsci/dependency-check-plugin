@@ -136,19 +136,6 @@ public class ResultAction extends BuildAction<DependencyCheckBuildResult> {
         return getOwner();
     }
 
-    /**
-     * Returns the trend of the findings of the job, shown on the page of this result.
-     *
-     * <p>
-     * Only for use in Jelly.
-     *
-     * @return the trend of the job
-     */
-    @Restricted(DoNotUse.class)
-    public org.jenkinsci.plugins.DependencyCheck.JobAction getTrend() {
-        return new org.jenkinsci.plugins.DependencyCheck.JobAction(getOwner().getParent());
-    }
-
     public SeverityDistribution getSeverityDistribution() {
         return getResult().getSeverityDistribution();
     }
