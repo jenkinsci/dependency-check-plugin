@@ -15,18 +15,11 @@
  */
 package org.jenkinsci.plugins.DependencyCheck;
 
-import java.util.stream.Stream;
-
-import org.jenkinsci.plugins.DependencyCheck.charts.SeverityDistributionSeriesBuilder;
-import org.jenkinsci.plugins.DependencyCheck.charts.SeverityThrendChart;
+import org.jenkinsci.plugins.DependencyCheck.charts.FindingsTrendChart;
 
 import edu.hm.hafner.echarts.ChartModelConfiguration;
 import edu.hm.hafner.echarts.ChartModelConfiguration.AxisType;
-import edu.hm.hafner.echarts.LineSeries;
-import edu.hm.hafner.echarts.LineSeries.FilledMode;
-import edu.hm.hafner.echarts.LineSeries.StackedMode;
 import edu.hm.hafner.echarts.LinesChartModel;
-import edu.hm.hafner.echarts.LinesDataSet;
 import hudson.model.Job;
 import io.jenkins.plugins.echarts.AsyncTrendJobAction;
 
@@ -59,15 +52,6 @@ public class JobAction extends AsyncTrendJobAction<ResultAction> {
 
     @Override
     protected LinesChartModel createChartModel() {
-        SeverityDistributionSeriesBuilder builder = new SeverityDistributionSeriesBuilder();
-        LinesDataSet lineModel = builder.createDataSet(new ChartModelConfiguration(AxisType.BUILD), createBuildHistory());
-        LinesChartModel chart = new LinesChartModel(lineModel);
-        Stream.of(SeverityThrendChart.values()).forEach(severity -> {
-            LineSeries lineSeries = new LineSeries(severity.getLineSeriesName(), severity.getColor(), StackedMode.SEPARATE_LINES, FilledMode.LINES);
-            lineSeries.addAll(lineModel.getSeries(severity.getLineSeriesName()));
-            chart.addSeries(lineSeries);
-        });
-        chart.setDomainAxisItemName("vulnerabilities");
-        return chart;
+        return new FindingsTrendChart().create(createBuildHistory(), new ChartModelConfiguration(AxisType.BUILD));
     }
 }
